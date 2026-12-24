@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#102c25">
+<title>المصلح الذكي</title>
+<style>
+:root{--bg:#f4f6f2;--green:#123b30;--green2:#1b5947;--gold:#c69b4a;--ink:#17251f;--muted:#718078;--card:#fff;--line:#e7ece7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#102c25,#1b5947);color:white;padding:23px 18px 25px;border-radius:0 0 25px 25px;box-shadow:0 5px 18px #102c2525}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px}.logo{width:47px;height:47px;border:1px solid #c69b4a;border-radius:15px;display:grid;place-items:center;color:#e7c77f;font-size:24px;background:#ffffff12}
+h1{font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:#d1ded7}.pill{font-size:11px;border:1px solid #ffffff40;border-radius:30px;padding:7px 10px;color:#e9d29f}
+main{padding:17px 15px 100px;max-width:720px;margin:auto}.welcome{font-size:14px;font-weight:bold;margin:3px 2px 14px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:8px;color:var(--green)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 11px;font-weight:bold;font-size:15px}.section-title span{color:var(--gold);font-size:11px;font-weight:normal}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px 13px;min-height:108px;text-align:right;box-shadow:0 3px 12px #163c2c08;cursor:pointer;color:var(--ink)}.tile:active{transform:scale(.985)}.ico{width:39px;height:39px;border-radius:12px;background:#edf4ef;color:var(--green2);display:grid;place-items:center;font-size:20px;margin-bottom:10px}.tile b{display:block;font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.6}
+.page{display:none}.page.active{display:block}.back{border:0;background:#e7efe9;color:var(--green);border-radius:12px;padding:10px 13px;font-weight:bold;margin-bottom:15px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}.panel h3{margin:0 0 8px;font-size:15px}.panel p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;background:#fbfcfa;color:var(--ink)}.primary{background:var(--green2);color:white;border:0;border-radius:12px;padding:13px 18px;font:inherit;width:100%;font-weight:bold}.notice{background:#fff7e8;border:1px solid #f0dfbd;color:#765b2a;padding:12px;border-radius:13px;font-size:11px;line-height:1.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 12px}nav button strong{font-size:19px;font-weight:normal}nav button.selected{color:var(--green2);font-weight:bold}
+footer{text-align:center;color:#98a49d;font-size:10px;margin:20px 0 0}
+@media(min-width:560px){.menu{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">⚖</div><div><h1>المصلح الذكي</h1><div class="sub">الإدارة المحاسبية للأسواق الزراعية</div></div></div>
+  <div class="pill">يعمل محلياً</div>
+ </div>
+</header>
+<main>
+ <section id="home" class="page active">
+  <div class="welcome">مرحباً بك في نظام إدارة أعمال المصلح</div>
+  <div class="stats">
+   <div class="stat"><small>إجمالي الرعاة</small><strong>—</strong></div>
+   <div class="stat"><small>إجمالي المقوتين</small><strong>—</strong></div>
+   <div class="stat"><small>فواتير اليوم</small><strong>—</strong></div>
+   <div class="stat"><small>الصندوق</small><strong>—</strong></div>
+  </div>
+  <div class="section-title">القائمة الرئيسية <span>اختر القسم</span></div>
+  <div class="menu">
+   <button class="tile" onclick="openPage('invoice','فاتورة البيع')"><div class="ico">🧾</div><b>فاتورة بيع جديدة</b><small>فاتورة واحدة تربط الرعوي بالمقوت</small></button>
+   <button class="tile" onclick="openPage('growers','دفتر الرعاة')"><div class="ico">🌿</div><b>دفتر الرعاة</b><small>الحسابات والمستحقات والسلف</small></button>
+   <button class="tile" onclick="openPage('buyers','دفتر المقوتين')"><div class="ico">🤝</div><b>دفتر المقوتين</b><small>المشتريات والديون والتسديدات</small></button>
+   <button class="tile" onclick="openPage('receipt','سند قبض')"><div class="ico">📥</div><b>سند قبض</b><small>استلام مبالغ من المقوتين</small></button>
+   <button class="tile" onclick="openPage('payment','سند دفع')"><div class="ico">📤</div><b>سند دفع</b><small>صرف مستحقات الرعاة</small></button>
+   <button class="tile" onclick="openPage('cash','الصندوق')"><div class="ico">💰</div><b>الصندوق</b><small>حركة النقدية والأرصدة</small></button>
+   <button class="tile" onclick="openPage('reports','التقارير')"><div class="ico">📊</div><b>التقارير</b><small>كشوف الحساب والملخصات</small></button>
+   <button class="tile" onclick="openPage('messages','الرسائل والتواصل')"><div class="ico">💬</div><b>الرسائل والتواصل</b><small>مطالبات ورسائل جاهزة ومخصصة</small></button>
+   <button class="tile" onclick="openPage('backup','النسخ الاحتياطي')"><div class="ico">🛡️</div><b>النسخ الاحتياطي</b><small>اختيار مجلد الحفظ والاستعادة</small></button>
+   <button class="tile" onclick="openPage('settings','الإعدادات')"><div class="ico">⚙️</div><b>الإعدادات</b><small>بيانات المصلح والصلحة ومصاريف السوق</small></button>
+   <button class="tile" onclick="openPage('license','التفعيل والترخيص')"><div class="ico">🔐</div><b>التفعيل والترخيص</b><small>رقم الهاتف، جهازان، دائم أو سنوي</small></button>
+  </div>
+  <footer>الإصدار التأسيسي 1.0 — واجهات أولية للمراجعة</footer>
+ </section>
+
+ <section id="invoice" class="page">
+  <button class="back" onclick="showHome()">→ العودة للقائمة</button>
+  <h2>فاتورة بيع جديدة</h2>
+  <div class="notice">نموذج الواجهة الأولي. ترحيل القيد المزدوج وربط الحقول بقاعدة البيانات سيُفعّل في مرحلة الربط التالية.</div>
+  <div class="panel">
+   <div class="field"><label>اسم الرعوي</label><input placeholder="اختر الرعوي أو ابحث بالاسم"></div>
+   <div class="field"><label>تاريخ الفاتورة</label><input type="date"></div>
+   <div class="field"><label>بيان الصنف</label><input placeholder="اسم الصنف أو وصف البيع"></div>
+   <div class="field"><label>الكمية</label><input type="number" placeholder="مثال: 50"></div>
+   <div class="field"><label>سعر الوحدة</label><input type="number" placeholder="مثال: 150"></div>
+   <div class="field"><label>المقوت المشتري</label><input placeholder="اكتب حرفين للبحث عن المقوت"></div>
+   <button class="primary" onclick="alert('هذه واجهة أولية؛ لم يتم تفعيل الحفظ والترحيل بعد.')">حفظ الفاتورة (غير مفعّل بعد)</button>
+  </div>
+ </section>
+
+ <section id="growers" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>دفتر الرعاة</h2><div class="panel"><h3>إدارة الرعاة</h3><p>إضافة رعوي، استيراد جهة اتصال، عرض المستحقات والسلف وكشف الحساب. سيتم ربط البيانات في مرحلة التطوير التالية.</p></div></section>
+ <section id="buyers" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>دفتر المقوتين</h2><div class="panel"><h3>إدارة المقوتين</h3><p>إضافة مقوت، اختيار من جهات الاتصال، كشف المشتريات، المديونية والدفعات المقدمة.</p></div></section>
+ <section id="receipt" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>سند قبض</h2><div class="panel"><div class="field"><label>المقوت</label><input placeholder="اختر المقوت"></div><div class="field"><label>المبلغ</label><input type="number" placeholder="المبلغ المستلم"></div><button class="primary" onclick="alert('الحفظ غير مفعّل في هذه النسخة.')">حفظ السند</button></div></section>
+ <section id="payment" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>سند دفع</h2><div class="panel"><div class="field"><label>الرعوي</label><input placeholder="اختر الرعوي"></div><div class="field"><label>المبلغ</label><input type="number" placeholder="المبلغ المدفوع"></div><button class="primary" onclick="alert('الحفظ غير مفعّل في هذه النسخة.')">حفظ السند</button></div></section>
+ <section id="cash" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>الصندوق</h2><div class="panel"><h3>حركة الصندوق</h3><p>سيظهر هنا رصيد الصندوق وحركات القبض والدفع بعد ربط القيود.</p></div></section>
+ <section id="reports" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>التقارير</h2><div class="panel"><h3>التقارير وكشوف الحساب</h3><p>سيتم بناء تقارير الرعاة والمقوتين والمبيعات والصلحات ومصاريف السوق بعد تثبيت قواعد الحساب.</p></div></section>
+ <section id="messages" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>الرسائل والتواصل</h2><div class="panel"><div class="field"><label>نوع الرسالة</label><select><option>مطالبة مقوت</option><option>إشعار مستحقات رعوي</option><option>تذكير بالسداد</option><option>رسالة مخصصة</option></select></div><div class="field"><label>نص الرسالة</label><textarea rows="4" placeholder="اكتب الرسالة أو عدّل النص الجاهز"></textarea></div><button class="primary" onclick="alert('سيتم ربط واتساب والرسائل في مرحلة التطوير التالية.')">متابعة الإرسال</button></div></section>
+ <section id="backup" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>النسخ الاحتياطي</h2><div class="panel"><h3>مكان حفظ النسخ</h3><p>سيتم تفعيل اختيار مجلد الهاتف والنسخ اليومي والاستعادة باستخدام صلاحيات أندرويد في مرحلة الربط.</p></div></section>
+ <section id="settings" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>الإعدادات</h2><div class="panel"><h3>بيانات المصلح</h3><p>اسم المنشأة، الهاتف، واتساب، الشعار، نسبة الصلحة، وطريقة احتساب مصاريف السوق.</p></div></section>
+ <section id="license" class="page"><button class="back" onclick="showHome()">→ العودة للقائمة</button><h2>التفعيل والترخيص</h2>
+  <div class="notice">هذه شاشة تعريفية ضمن الحزمة. خادم التراخيص ورسائل OTP ورابط الدفع لم تُنشأ أو تُربط بعد؛ لا تدخل بيانات حقيقية هنا.</div>
+  <div class="panel"><h3>سياسة الترخيص المعتمدة</h3><p>التفعيل برقم الهاتف بعد التحقق من ملكيته، مع السماح بجهازين كحد أقصى لكل ترخيص.</p></div>
+  <div class="panel"><h3>أنواع الترخيص</h3><p>• ترخيص دائم: استخدام دون تاريخ انتهاء.<br>• ترخيص سنوي: صالح لمدة سنة ويجدد عند الاشتراك.</p></div>
+  <div class="panel"><h3>الفترة التجريبية</h3><p>300 عملية مالية مرحّلة مجانية. لا تُحسب معاينة الشاشات أو البحث أو فتح التقارير ضمن العمليات. تبقى بيانات المستخدم محفوظة عند انتهاء التجربة.</p></div>
+  <div class="panel"><h3>حماية البيانات</h3><p>دفاتر الرعاة والمقوتين والفواتير تبقى محلياً على الهاتف. خادم التراخيص مخصص لحالة الترخيص والأجهزة والتحقق فقط، وليس لحفظ الحسابات المحاسبية.</p></div>
+ </section>
+</main>
+<nav>
+ <button class="selected" id="navhome" onclick="showHome()"><strong>⌂</strong>الرئيسية</button>
+ <button onclick="openPage('invoice','فاتورة البيع')"><strong>＋</strong>فاتورة</button>
+ <button onclick="openPage('reports','التقارير')"><strong>▤</strong>التقارير</button>
+ <button onclick="openPage('settings','الإعدادات')"><strong>⚙</strong>الإعدادات</button>
+</nav>
+<script>
+function openPage(id,title){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));window.scrollTo(0,0)}
+function showHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));document.getElementById('navhome').classList.add('selected');window.scrollTo(0,0)}
+function goHomeFromAndroidBack(){if(!document.getElementById('home').classList.contains('active'))showHome();else alert('أنت في الصفحة الرئيسية.');}
+</script>
+</body></html>
